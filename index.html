@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>61 Months | Modern Love UI</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            --mesh-bg: radial-gradient(at 0% 0%, hsla(353,100%,91%,1) 0, transparent 50%), 
+                      radial-gradient(at 50% 0%, hsla(225,100%,94%,1) 0, transparent 50%), 
+                      radial-gradient(at 100% 0%, hsla(339,49%,80%,1) 0, transparent 50%);
+            --glass: rgba(255, 255, 255, 0.7);
+            --border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fdf2f4;
+            background-image: var(--mesh-bg);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Floating Hearts Background (Modern Particle System) */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 117, 140, 0.3);
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Modern Bento-Style Container */
+        .dashboard {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(255, 117, 140, 0.15);
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .dashboard:hover {
+            transform: translateY(-10px) rotateX(2deg);
+        }
+
+        /* Profile/Avatar Section */
+        .avatar-container {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(255, 117, 140, 0.4);
+        }
+
+        .main-heart {
+            font-size: 40px;
+            animation: softPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Typography */
+        h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 117, 140, 0.1);
+            color: #ff5e78;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .message {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Modern CTA Button */
+        .btn-celebrate {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(255, 117, 140, 0.3);
+        }
+
+        .btn-celebrate:hover {
+            box-shadow: 0 12px 20px rgba(255, 117, 140, 0.4);
+            transform: scale(1.02);
+        }
+
+        .btn-celebrate:active {
+            transform: scale(0.98);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="dashboard">
+        <div class="avatar-container">
+            <div class="main-heart">❤️</div>
+        </div>
+        
+        <span class="badge">Connection: Verified Stable</span>
+        <h1>Happy 61st Month!</h1>
+        <p style="font-weight: 700; color: #ff5e78; margin-bottom: 1rem;">Palangga,</p>
+        
+        <p class="message">
+            Sixty-one months of choosing you, and it still feels like day one. 
+            Cheers to more months of love, growth, and happiness together.
+        </p>
+
+        <button class="btn-celebrate" onclick="addHeart()">Send Love +1</button>
+    </div>
+
+    <script>
+        // Script to generate background hearts dynamically
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.opacity = Math.random();
+            
+            document.getElementById('heart-container').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function addHeart() {
+            for(let i=0; i<10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
